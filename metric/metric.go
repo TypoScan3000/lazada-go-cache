@@ -24,7 +24,7 @@ func SinceMs(started time.Time) float64 {
 	return float64(time.Since(started)) / float64(time.Millisecond)
 }
 
-// IsError is a trivial helper for minimize repetitive checks for error
+// IsError is a trivial helper for minimizing repetitive checks for error
 // values. It passing appropriate numbers to metrics.
 func IsError(err error) string {
 	if err != nil {

@@ -27,7 +27,7 @@ func (storage *StorageAutoCacheFake) Get(key string) (interface{}, error) {
 	updater, find := storage.updaters[key]
 	storage.mutex.RUnlock()
 	if !find {
-		return nil, errors.Errorf("Auto cache key %s nof found", key)
+		return nil, errors.Errorf("Auto cache key %s not found", key)
 	}
 
 	return updater()

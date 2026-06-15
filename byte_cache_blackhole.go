@@ -13,25 +13,25 @@ func NewBlackholeCache() *BlackholeCache {
 	return &BlackholeCache{}
 }
 
-// Get returns nil, do nothing
+// Get returns nil, does nothing
 func (cache *BlackholeCache) Get(key *Key) (data []byte, ok bool) {
 	return
 }
 
-// Put returns nil, do nothing
+// Put returns nil, does nothing
 func (cache *BlackholeCache) Put(data []byte, key *Key, ttl time.Duration) {}
 
-// ScanKeys returns nil, do nothing
+// ScanKeys returns nil, does nothing
 func (cache *BlackholeCache) ScanKeys(set string) ([]Key, error) {
 	return nil, nil
 }
 
-// Remove returns nil, do nothing
+// Remove returns nil, does nothing
 func (cache *BlackholeCache) Remove(key *Key) (err error) {
 	return
 }
 
-// Close do nothing
+// Close does nothing
 func (cache *BlackholeCache) Close() {}
 
 // Flush removes all entries from cache and returns number of flushed entries

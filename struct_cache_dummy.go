@@ -6,7 +6,7 @@ import (
 	"go-cache/errors"
 )
 
-// StructCacheDummy implements cache that accept any data but always return null
+// StructCacheDummy implements cache that accepts any data but always returns null
 type StructCacheDummy struct {
 	logger IStructCacheLogger
 }
@@ -26,24 +26,24 @@ func (cache *StructCacheDummy) RegisterCacheSet(setName string, limit int, ticke
 	return nil
 }
 
-// Close do nothing
+// Close does nothing
 func (cache *StructCacheDummy) Close() {
 	cache.logger.Debug("struct_storage_dummy: close()")
 }
 
-// GetWithTime returns nil, do nothing
+// GetWithTime returns nil, does nothing
 func (cache *StructCacheDummy) GetWithTime(key *Key) (data interface{}, dt time.Time, ok bool) {
 	cache.logger.Debugf("struct_storage_dummy: getWithTime(), key: %s", key.ID())
 	return
 }
 
-// Get returns nil, do nothing
+// Get returns nil, does nothing
 func (cache *StructCacheDummy) Get(key *Key) (data interface{}, ok bool) {
 	cache.logger.Debugf("struct_storage_dummy: get(), key: %s", key.ID())
 	return
 }
 
-// Put returns nil, do nothing
+// Put returns nil, does nothing
 func (cache *StructCacheDummy) Put(data interface{}, key *Key, ttl time.Duration) error {
 	cache.logger.Debugf("struct_storage_dummy: put(), key: %s", key.ID())
 	// For the beginning, let's check if it is pointer.
@@ -53,7 +53,7 @@ func (cache *StructCacheDummy) Put(data interface{}, key *Key, ttl time.Duration
 	return nil
 }
 
-// Remove returns nil, do nothing
+// Remove returns nil, does nothing
 func (cache *StructCacheDummy) Remove(key *Key) {
 	cache.logger.Debugf("struct_storage_dummy: remove(), key: %s", key.ID())
 }

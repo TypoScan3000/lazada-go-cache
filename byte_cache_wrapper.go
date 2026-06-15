@@ -54,27 +54,27 @@ func (this *wrapperCache) createRealCache(fn fnCreate) {
 	}
 }
 
-// Get returns nil, do nothing
+// Get returns nil, does nothing
 func (this *wrapperCache) Get(key *Key) ([]byte, bool) {
 	return this.getCache().Get(key)
 }
 
-// Put returns nil, do nothing
+// Put returns nil, does nothing
 func (this *wrapperCache) Put(data []byte, key *Key, ttl time.Duration) {
 	this.getCache().Put(data, key, ttl)
 }
 
-// ScanKeys returns nil, do nothing
+// ScanKeys returns nil, does nothing
 func (this *wrapperCache) ScanKeys(set string) ([]Key, error) {
 	return this.getCache().ScanKeys(set)
 }
 
-// Remove returns nil, do nothing
+// Remove returns nil, does nothing
 func (this *wrapperCache) Remove(key *Key) error {
 	return this.getCache().Remove(key)
 }
 
-// Close do nothing
+// Close does nothing
 func (this *wrapperCache) Close() {
 	this.doneChan <- true
 	this.getCache().Close()

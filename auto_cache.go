@@ -44,7 +44,7 @@ func (storage *StorageAutoCache) getEntry(key string) (*EntryAutoCache, error) {
 	entry, ok := storage.entries[key]
 	storage.lock.RUnlock()
 	if !ok {
-		err = errors.Errorf("Auto cache key %s nof found", key)
+		err = errors.Errorf("Auto cache key %s not found", key)
 	}
 
 	return entry, err
